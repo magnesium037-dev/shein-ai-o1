@@ -1,0 +1,202 @@
+{
+  "cost_matrix": {
+    "S": {
+      "放行": 0.0,
+      "驳回": 12.0
+    },
+    "A": {
+      "放行": 0.0,
+      "驳回": 8.0
+    },
+    "B": {
+      "放行": 2.0,
+      "驳回": 2.0
+    },
+    "C": {
+      "放行": 3.0,
+      "驳回": 0.0
+    },
+    "D": {
+      "放行": 4.0,
+      "驳回": 0.0
+    }
+  },
+  "gain": {
+    "S": 15.0,
+    "A": 7.0,
+    "B": 3.0,
+    "C": 1.0,
+    "D": 0.0
+  },
+  "decision_lambda": 0.0,
+  "cold_shop": "shop_id absent from the fold training rows",
+  "quantile_match": "within shop_main_cate; singleton groups keep the probability score",
+  "rank_group": [
+    "listing_batch",
+    "shop_main_cate"
+  ],
+  "folds": [
+    {
+      "train_batches": [
+        "B01",
+        "B02"
+      ],
+      "hold_batch": "B03",
+      "variants": {
+        "production_rank020_within_cate": {
+          "rows": 3584,
+          "mean_cost": 1.2547433035714286,
+          "allow_rate": 0.5106026785714286,
+          "all_allow_mean_cost": 2.3858816964285716,
+          "all_reject_mean_cost": 2.2667410714285716,
+          "fulfillment_floor_mean_cost": 1.2820870535714286,
+          "perfect_mean_cost": 0.5970982142857143,
+          "main_category_adjusted_ndcg_macro": 0.45077087850094083,
+          "cold_pool_adjusted_ndcg": 0.6114921677737885,
+          "ndcg_component": 0.4829151363555104,
+          "decision_component": 0.039918533604887986,
+          "calculated_objective": 0.3057164952552614,
+          "cold_shop_rows": 1096,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": true,
+          "rank_score_weight": 0.2,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 49.07
+        },
+        "ablation_no_rank": {
+          "rows": 3584,
+          "mean_cost": 1.2547433035714286,
+          "allow_rate": 0.5106026785714286,
+          "all_allow_mean_cost": 2.3858816964285716,
+          "all_reject_mean_cost": 2.2667410714285716,
+          "fulfillment_floor_mean_cost": 1.2820870535714286,
+          "perfect_mean_cost": 0.5970982142857143,
+          "main_category_adjusted_ndcg_macro": 0.45077087850094083,
+          "cold_pool_adjusted_ndcg": 0.6114921677737885,
+          "ndcg_component": 0.4829151363555104,
+          "decision_component": 0.039918533604887986,
+          "calculated_objective": 0.3057164952552614,
+          "cold_shop_rows": 1096,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": false,
+          "rank_score_weight": 0.0,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 48.38
+        }
+      },
+      "train_rows": 9034,
+      "hold_rows": 3584
+    },
+    {
+      "train_batches": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "hold_batch": "B04",
+      "variants": {
+        "production_rank020_within_cate": {
+          "rows": 3061,
+          "mean_cost": 1.2528585429598171,
+          "allow_rate": 0.569095066971578,
+          "all_allow_mean_cost": 2.2642927147990854,
+          "all_reject_mean_cost": 2.451486442339105,
+          "fulfillment_floor_mean_cost": 1.355766089513231,
+          "perfect_mean_cost": 0.6024175106174453,
+          "main_category_adjusted_ndcg_macro": 0.44412946118344737,
+          "cold_pool_adjusted_ndcg": 0.5595310307093213,
+          "ndcg_component": 0.46720977508862216,
+          "decision_component": 0.13660017346053774,
+          "calculated_objective": 0.3349659344373884,
+          "cold_shop_rows": 745,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": true,
+          "rank_score_weight": 0.2,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 68.99
+        },
+        "ablation_no_rank": {
+          "rows": 3061,
+          "mean_cost": 1.2528585429598171,
+          "allow_rate": 0.569095066971578,
+          "all_allow_mean_cost": 2.2642927147990854,
+          "all_reject_mean_cost": 2.451486442339105,
+          "fulfillment_floor_mean_cost": 1.355766089513231,
+          "perfect_mean_cost": 0.6024175106174453,
+          "main_category_adjusted_ndcg_macro": 0.44412946118344737,
+          "cold_pool_adjusted_ndcg": 0.5595310307093213,
+          "ndcg_component": 0.46720977508862216,
+          "decision_component": 0.13660017346053774,
+          "calculated_objective": 0.3349659344373884,
+          "cold_shop_rows": 745,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": false,
+          "rank_score_weight": 0.0,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 68.27
+        }
+      },
+      "train_rows": 12618,
+      "hold_rows": 3061
+    },
+    {
+      "train_batches": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "hold_batch": "B05",
+      "variants": {
+        "production_rank020_within_cate": {
+          "rows": 4321,
+          "mean_cost": 1.1927794492015737,
+          "allow_rate": 0.5707012265679241,
+          "all_allow_mean_cost": 2.222170793797732,
+          "all_reject_mean_cost": 2.5989354316130524,
+          "fulfillment_floor_mean_cost": 1.3952788706317982,
+          "perfect_mean_cost": 0.5919925943068735,
+          "main_category_adjusted_ndcg_macro": 0.4379749061475442,
+          "cold_pool_adjusted_ndcg": 0.5057053847987114,
+          "ndcg_component": 0.45152100187777766,
+          "decision_component": 0.25208873523480263,
+          "calculated_objective": 0.37174809522058766,
+          "cold_shop_rows": 1020,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": true,
+          "rank_score_weight": 0.2,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 102.21
+        },
+        "ablation_no_rank": {
+          "rows": 4321,
+          "mean_cost": 1.1927794492015737,
+          "allow_rate": 0.5707012265679241,
+          "all_allow_mean_cost": 2.222170793797732,
+          "all_reject_mean_cost": 2.5989354316130524,
+          "fulfillment_floor_mean_cost": 1.3952788706317982,
+          "perfect_mean_cost": 0.5919925943068735,
+          "main_category_adjusted_ndcg_macro": 0.4379749061475442,
+          "cold_pool_adjusted_ndcg": 0.5057053847987114,
+          "ndcg_component": 0.45152100187777766,
+          "decision_component": 0.25208873523480263,
+          "calculated_objective": 0.37174809522058766,
+          "cold_shop_rows": 1020,
+          "engine": "Full+Cold+Linear",
+          "use_lambdamart": false,
+          "rank_score_weight": 0.0,
+          "best_lambda": 0.0,
+          "lambda_used": 0.0,
+          "elapsed_sec": 102.64
+        }
+      },
+      "train_rows": 15679,
+      "hold_rows": 4321
+    }
+  ]
+}

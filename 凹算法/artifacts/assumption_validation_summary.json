@@ -1,0 +1,41 @@
+{
+  "hold_batch":"B05",
+  "decision_lambda":0.0,
+  "protocol":"train all labeled batches before the last one; lambda fixed at 0",
+  "b05_expected_cost_validation":{
+    "rows":4321,
+    "engine":"Full+Cold+QM-LambdaMART+Linear",
+    "decision_lambda":0.0,
+    "model_mean_cost":1.2094422587,
+    "all_allow_mean_cost":2.2221707938,
+    "all_reject_mean_cost":2.5989354316,
+    "fulfillment_baseline_mean_cost":1.3952788706,
+    "best_constant_baseline_mean_cost":2.2221707938,
+    "beats_best_constant_baseline":true,
+    "beats_fulfillment_baseline":true,
+    "allow_rate":0.5912983106,
+    "tier_counts":{
+      "B":1279,
+      "C":1272,
+      "D":807,
+      "A":721,
+      "S":242
+    }
+  },
+  "adversarial_train_test_auc":0.6216714583,
+  "train_rows":20000,
+  "test_rows":3000,
+  "test_cold_shop_rows":660,
+  "data_quality":{
+    "train_item_duplicates":0,
+    "test_item_duplicates":0,
+    "train_test_overlap":0,
+    "history_key_duplicates":0,
+    "trend_key_duplicates":0,
+    "price_missing_flag_mismatches":0,
+    "attr_missing_flag_mismatches":0,
+    "is_similar_values":{
+      "0":20000
+    }
+  }
+}

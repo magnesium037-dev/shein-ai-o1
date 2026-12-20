@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local clutter
+.cursor/
+gemini clean/
+shein的ml比赛/
+
+# Build / upload zips
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.tgz
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 主办方数据与衍生副本（不公开分发）
+凹算法/data/
+凹算法/artifacts/ml_ready_train.csv
+凹算法/artifacts/ml_ready_test.csv

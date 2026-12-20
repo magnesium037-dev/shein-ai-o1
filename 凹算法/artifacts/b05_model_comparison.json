@@ -1,0 +1,74 @@
+{
+  "validation": {
+    "protocol": "rolling temporal folds B01-B02→B03, B01-B03→B04, B01-B04→B05",
+    "folds": [
+      {"train_batches": ["B01", "B02"], "hold_batch": "B03"},
+      {"train_batches": ["B01", "B02", "B03"], "hold_batch": "B04"},
+      {"train_batches": ["B01", "B02", "B03", "B04"], "hold_batch": "B05"}
+    ],
+    "objective": "0.6 * NDCG_component + 0.4 * decision_component",
+    "ndcg_component": "0.8 * macro adjusted NDCG@100 by shop_main_cate + 0.2 * cold-pool adjusted NDCG@100",
+    "decision_component": "max(0, (L_floor - L_model) / (L_floor - L_perfect))",
+    "decision_lambda": 0.0,
+    "cold_shop": "shop_id absent from the fold training rows",
+    "cost_matrix": {
+      "S": {"放行": 0.0, "驳回": 12.0},
+      "A": {"放行": 0.0, "驳回": 8.0},
+      "B": {"放行": 2.0, "驳回": 2.0},
+      "C": {"放行": 3.0, "驳回": 0.0},
+      "D": {"放行": 4.0, "驳回": 0.0}
+    },
+    "gain": {"S": 15.0, "A": 7.0, "B": 3.0, "C": 1.0, "D": 0.0},
+    "report_file": "rolling_validation_report.json",
+    "hillclimb_log_file": "hillclimb_log.md",
+    "artifact_hashes_file": "submission_artifact_hashes.json"
+  },
+  "baselines_B05": {
+    "all_allow_mean_cost": 2.2221707938,
+    "all_reject_mean_cost": 2.5989354316,
+    "fulfillment_policy_mean_cost": 1.3952788706,
+    "perfect_policy_mean_cost": 0.5919925943
+  },
+  "adopted_config": {
+    "name": "R10 Decoupled Dual-Head Full+Cold LGB + Char-TFIDF-Ridge + Linear, lambda=0",
+    "engines": [
+      "Ranking head: LightGBM 5-class 3-seed (Full+Cold, w=grp_cnt**-0.20, colsample=0.60)",
+      "Decision head: LightGBM 5-class 3-seed (Full+Cold, unweighted w=1.0, colsample=0.60)",
+      "SciPy L2 multinomial (B02+, weight=0.05)"
+    ],
+    "score_blend": {"ranking_head_w_neg020": 0.80, "decision_head_unweighted": 0.20},
+    "decision_head_weight": "unweighted (w=1.0) for Bayes-optimal expected cost under lambda=0",
+    "prob_blend": {"lgb_routed": 0.95, "lin": 0.05},
+    "cold_route": {"unseen_shop_cold_weight": 0.55, "seen_shop_cold_weight": 0.20},
+    "use_lambdamart": false,
+    "decision_lambda": 0.0,
+    "lightgbm_n_jobs": 1,
+    "feature_count": {"numeric": 123, "categorical": 6},
+    "feature_policy": "explicit NUM_FEATURES + CAT_FEATURES whitelist (strict batch<b labels, batch<=b covariates)",
+    "table_discovery": "header scan + test asserts (single batch outside train, zero item overlap; prefer B06/B07 x 3000)",
+    "output_encoding": "utf-8-sig"
+  },
+  "rolling_results_R0_baseline": [
+    {"fold": "B01-B02 -> B03", "objective": 0.27883, "mean_cost": 1.2570, "ndcg_component": 0.4403, "decision_component": 0.0367},
+    {"fold": "B01-B03 -> B04", "objective": 0.30928, "mean_cost": 1.2685, "ndcg_component": 0.4383, "decision_component": 0.1158},
+    {"fold": "B01-B04 -> B05", "objective": 0.34687, "mean_cost": 1.2094, "ndcg_component": 0.4239, "decision_component": 0.2313}
+  ],
+  "rolling_results_R10_adopted": [
+    {"fold": "B01-B02 -> B03", "objective": 0.30538, "mean_cost": 1.2547, "ndcg_component": 0.4824, "decision_component": 0.0399},
+    {"fold": "B01-B03 -> B04", "objective": 0.33421, "mean_cost": 1.2542, "ndcg_component": 0.4671, "decision_component": 0.1349},
+    {"fold": "B01-B04 -> B05", "objective": 0.37119, "mean_cost": 1.1935, "ndcg_component": 0.4512, "decision_component": 0.2512}
+  ],
+  "artifacts": {
+    "submission_public.csv_sha256": "3da347efc8a8bc8eda1e1afeaaf45c4ab7fddb669119b97ea767c9ed9755fa5f",
+    "predict.py_sha256": "14a9e1035e909d8aca8f418c24cbe74a959ea35fc39b08c3b032d31d83c45099",
+    "submission_rows": 3000,
+    "submission_allow_count": 1802,
+    "submission_reject_count": 1198
+  },
+  "comparison_notes": [
+    "Hill-climbing over 10 disciplined single-change rounds raised 3-fold mean objective from 0.31166 to 0.33693 (+0.02527), improving every fold by +0.024 to +0.027.",
+    "B05 objective rose from 0.34687 to 0.37119 and mean cost dropped from 1.2094 to 1.1935 (decision component 0.2512).",
+    "Decoupling the macro-weighted ranking head (w=-0.20) from the unweighted decision head (w=1.0) aligns directly with the official 0.6*NDCG + 0.4*decision metric under fixed lambda=0.",
+    "Cross-process determinism verified byte-for-byte on B06 (SHA-256 identical across repeated runs)."
+  ]
+}

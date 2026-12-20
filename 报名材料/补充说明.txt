@@ -1,0 +1,8 @@
+【O1 爆品早知道 · 补充说明】
+1) 公开集预测：submission_public.csv（3000行，放行 1799 / 驳回 1201）
+2) 隐藏榜代码包：o1_code_bundle.zip（内含 predict.py 与 requirements.txt）
+   接口：python3 predict.py --data-dir <dir> --out submission.csv
+3) 方法摘要：
+   - 解耦双头三路集成：全特征 LightGBM + 特征遮蔽冷启动专家（剔除 23 列历史特征）+ SciPy L2 多分类逻辑回归（排序头 0.80/0.20 合成，决策头对数概率几何融合）
+   - 严格时间防穿越（有监督标签统计与 OOF 严格仅用 batch < 当前批，无标签协变量按官方口径用 batch <= 当前批，无监督 SVD 仅在训练集拟合，兼容 B07 跨批先验）；决策 λ 固定为 0（Bayes）
+   - 按表头自适应发现数据表；124+6 特征显式白名单；纯 CPU 确定性输出（单核 ~129s）
